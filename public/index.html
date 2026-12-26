@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prompter</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main id="prompter" aria-label="Teleprompter">
+      <div id="viewport" aria-live="off">
+        <div id="script-container"></div>
+        <div id="bottom-spacer" aria-hidden="true"></div>
+      </div>
+
+      <footer id="controls">
+        <div class="control-group">
+          <button id="btn-play" type="button" title="Play / Pause (Space)" aria-label="Play or Pause">
+            ▶ Play
+          </button>
+
+          <div class="speed-control" title="Adjust speed (Up / Down arrows)">
+            <button id="btn-slower" type="button" aria-label="Slower">−</button>
+            <span id="wpm-label">150 wpm</span>
+            <button id="btn-faster" type="button" aria-label="Faster">+</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span id="progress-label" title="Current word / Total words">0 / 0</span>
+          <button
+            id="btn-edit"
+            type="button"
+            title="Paste or edit script text (E)"
+            aria-expanded="false"
+            aria-controls="editor-panel"
+          >
+            Text
+          </button>
+          <button id="btn-light" type="button" title="Toggle face fill-light backdrop (L)">
+            Light
+          </button>
+          <button id="btn-fullscreen" type="button" title="Toggle fullscreen (F)">
+            Full
+          </button>
+        </div>
+      </footer>
+
+      <section id="editor-panel" aria-label="Script text editor" hidden>
+        <textarea
+          id="script-input"
+          rows="6"
+          placeholder="Paste or type your script here..."
+          aria-label="Script text"
+        ></textarea>
+        <div class="editor-actions">
+          <span class="editor-hint">Ctrl+Enter to load · Esc to close</span>
+          <div class="editor-buttons">
+            <button id="btn-cancel-edit" type="button">Cancel</button>
+            <button id="btn-apply-edit" type="button" class="primary">Use text</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
